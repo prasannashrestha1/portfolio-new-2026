@@ -5,6 +5,8 @@ import '@fontsource/poppins/latin-500.css';
 import '@fontsource/poppins/latin-600.css';
 import '@fontsource/poppins/latin-700.css';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { profile } from '../data/portfolio';
 
 interface Props {
 	title?: string;
@@ -12,9 +14,29 @@ interface Props {
 }
 
 const {
-	title = 'Prasanna Shrestha — Portfolio',
-	description = 'Full-Stack Bubble & AI Developer based in Nepal. Figma designs to production-ready apps.',
+	title = 'Prasanna Shrestha — Bubble.io & AI Developer',
+	description = 'Full-stack Bubble.io & AI developer in Nepal. I turn Figma designs into fast, responsive web apps and add AI with the OpenAI and Gemini APIs.',
 } = Astro.props;
+
+// Absolute URLs (the site address is set in astro.config.mjs).
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL('/og-image.jpg', Astro.site).href;
+const photo = profile.photo ? await getImage({ src: profile.photo, width: 600, format: 'jpg' }) : null;
+
+// Tells search engines who the site is about (shown in Google's knowledge features).
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: profile.name,
+	jobTitle: profile.role,
+	description,
+	url: canonical,
+	...(photo && { image: new URL(photo.src, Astro.site).href }),
+	email: `mailto:${profile.email.label}`,
+	address: { '@type': 'PostalAddress', addressCountry: 'NP' },
+	knowsAbout: ['Bubble.io', 'No-code development', 'AI integration', 'OpenAI API', 'Gemini API', 'React', 'Next.js', 'WordPress', 'Figma to web app'],
+	sameAs: profile.socials.map((social) => social.href).filter((href) => href.startsWith('http')),
+};
 ---
 
 <!doctype html>
@@ -24,6 +46,27 @@ const {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="sitemap" href="/sitemap.xml" />
+		<meta name="theme-color" content="#0b0b0b" />
+
+		<!-- Link previews (LinkedIn, WhatsApp, Slack, Facebook, X) -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={profile.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={shareImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
+		<meta property="og:locale" content="en_US" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={shareImage} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(person)} />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
