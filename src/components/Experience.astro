@@ -17,18 +17,23 @@ import Tag from './ui/Tag.astro';
 // `sm:` classes are plain width breakpoints.
 
 const total = String(experience.length).padStart(2, '0');
-const snapOffsets = ['top-0', 'top-[100dvh]', 'top-[200dvh]', 'top-[300dvh]'];
+// One screen of scrolling (and one scroll stop) per role, however many roles there are.
 ---
 
 <section
 	id="experience"
 	data-nav="experience"
 	data-experience
-	class="relative snap-start border-t border-rule stepper:h-[400dvh] stepper:snap-align-none"
+	class="relative snap-start border-t border-rule stepper:h-[calc(var(--roles)*100dvh)] stepper:snap-align-none"
+	style={`--roles: ${experience.length}`}
 >
 	{
-		snapOffsets.map((offset) => (
-			<div aria-hidden="true" class:list={['absolute inset-x-0 hidden h-dvh snap-start stepper:block', offset]} />
+		experience.map((_, i) => (
+			<div
+				aria-hidden="true"
+				class="absolute inset-x-0 top-[calc(var(--i)*100dvh)] hidden h-dvh snap-start stepper:block"
+				style={`--i: ${i}`}
+			/>
 		))
 	}
 

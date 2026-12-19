@@ -223,14 +223,6 @@ export const experience: { title: string; dates: string; description: string; ta
 		tags: ['Technical editing', 'Fact-checking', 'Image design'],
 		logo: techCentralLogo,
 	},
-	{
-		title: "Bachelor's in Information Management",
-		dates: '2019 — 2024',
-		description:
-			'Morgan International College, Kathmandu, affiliated with Tribhuvan University, Nepal. Coursework: Software Engineering, Database Systems, Web Development and Project Management.',
-		tags: ['Software Engineering', 'Database Systems', 'Web Development', 'Project Management'],
-		logo: null,
-	},
 ];
 
 export interface SkillTag {
