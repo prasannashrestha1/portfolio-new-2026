@@ -130,6 +130,26 @@
 		transform: translateY(36px);
 	}
 
+	/* Card hover: a small lift with a soft shadow, and the card's image (if any) eases in slightly.
+	   The lift uses the separate `translate` property, so it never fights the entrance animation,
+	   which moves `transform` on the same element. Mouse/trackpad only, so taps on touch screens
+	   don't leave a card stuck in its hover state. */
+	.card {
+		transition:
+			opacity 700ms var(--ease-snap) var(--reveal-delay, 0ms),
+			transform 900ms var(--ease-snap) var(--reveal-delay, 0ms),
+			translate 280ms var(--ease-snap),
+			box-shadow 280ms var(--ease-snap);
+	}
+	.card-media img { transition: scale 500ms var(--ease-snap); }
+	@media (hover: hover) and (pointer: fine) {
+		.card:hover {
+			translate: 0 -6px;
+			box-shadow: 0 24px 40px -28px rgb(0 0 0 / 0.35);
+		}
+		.card:hover .card-media img { scale: 1.04; }
+	}
+
 	/* Page scroll progress bar */
 	.scroll-progress { display: none; }
 	@supports (animation-timeline: scroll()) {
@@ -235,6 +255,9 @@
 	}
 	html.js .reveal:not(.is-revealed) { transform: none; }
 	.reveal { transition: opacity 400ms ease var(--reveal-delay, 0ms); }
+	.card { transition: opacity 400ms ease var(--reveal-delay, 0ms), box-shadow 200ms ease; }
+	.card:hover { translate: none !important; }
+	.card:hover .card-media img { scale: none !important; }
 	.animate-strip, .live-dot::after { animation: none; }
 	.press, .pill, .circ, .menu-btn { transition: background-color 200ms ease, color 200ms ease; }
 	.press:active, .pill:active, .circ:active, .menu-btn:active { transform: none; }

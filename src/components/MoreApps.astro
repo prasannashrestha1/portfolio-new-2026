@@ -50,11 +50,11 @@ import SectionLabel from './ui/SectionLabel.astro';
 	</div>
 
 	<div data-apps-root data-reveal-group>
-		<div id="apps-track" role="region" aria-label="More apps carousel" class="apps-track flex gap-3 overflow-x-auto overflow-y-hidden pb-1">
+		<div id="apps-track" role="region" aria-label="More apps carousel" class="apps-track -mt-2 -mb-6 flex gap-3 overflow-x-auto overflow-y-hidden pt-2 pb-7">
 			{
 				moreApps.map((app) => (
-					<article class="reveal flex flex-[0_0_clamp(280px,40vw,520px)] snap-start flex-col overflow-hidden rounded-lg bg-white">
-						<div class="relative aspect-[4/3] w-full bg-slot">
+					<article class="card reveal flex flex-[0_0_clamp(280px,40vw,520px)] snap-start flex-col overflow-hidden rounded-lg bg-white">
+						<div class="card-media relative aspect-[4/3] w-full overflow-hidden bg-slot">
 							{app.image ? (
 								<Image
 									src={app.image.src}
