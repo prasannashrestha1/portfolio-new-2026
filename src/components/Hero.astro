@@ -1,0 +1,130 @@
+---
+import { profile, sections } from '../data/portfolio';
+import Cta from './ui/Cta.astro';
+
+// 6×6 tile mosaic: two accent tiles, a few dark ones, staggered entrance delays.
+const accentTiles = [9, 22];
+const jitter = [0, 18, 7, 25, 11, 3, 21, 14, 9, 28, 5, 16];
+const tiles = Array.from({ length: 36 }, (_, i) => {
+	const row = Math.floor(i / 6);
+	const col = i % 6;
+	const isAccent = accentTiles.includes(i);
+	return {
+		background: isAccent ? 'var(--color-accent)' : i % 7 === 3 ? '#3A3A3A' : '#E8E8E8',
+		animationDelay: `${isAccent ? 1100 + (i % 3) * 140 : 80 + (row + col) * 42 + jitter[i % 12]}ms`,
+	};
+});
+
+const navItems = sections.filter((s) => s.id !== 'contact');
+---
+
+<!-- One screen tall when the content fits; grows (never clips) on short or narrow screens. -->
+<section id="top" data-nav="top" class="flex min-h-dvh snap-start p-2 sm:p-4">
+	<div class="flex flex-1 flex-col overflow-hidden rounded-md bg-ink text-white">
+		<header class="flex animate-rise flex-nowrap items-center justify-between gap-4 px-5 py-4 sm:px-8 sm:py-6">
+			<a href="#top" class="text-[20px] font-semibold tracking-[-.03em] text-white no-underline">
+				{profile.name}<span class="text-accent">.</span>
+			</a>
+			<nav aria-label="Sections" class="hidden flex-nowrap items-center gap-7 text-[15px] min-[901px]:flex">
+				{
+					navItems.map((item) => (
+						<a
+							href={`#${item.id}`}
+							data-nav-link={item.id}
+							class="text-[#9A9A9A] no-underline transition-colors duration-200 aria-[current=true]:text-white"
+						>
+							{item.label}
+						</a>
+					))
+				}
+				<a class="pill h-10 bg-white text-ink hover:text-ink" href="#contact">Get in touch</a>
+			</nav>
+			<button
+				id="menu-open"
+				class="menu-btn min-[901px]:hidden"
+				type="button"
+				aria-label="Open menu"
+				aria-expanded="false"
+				aria-controls="menu"
+			>
+				<span class="block h-[1.5px] w-4 rounded-xs bg-current"></span>
+				<span class="block h-[1.5px] w-4 rounded-xs bg-current"></span>
+			</button>
+		</header>
+
+		<div class="flex flex-1 flex-wrap content-center items-center gap-7 px-5 pt-6 pb-8 sm:gap-14 sm:px-8 sm:py-10">
+			<!-- Mosaic shrinks on short screens so the headline still fits in the first view. -->
+			<div aria-hidden="true" class="grid max-w-[min(150px,20dvh)] flex-[0_1_300px] grid-cols-6 gap-[5px] sm:max-w-[min(300px,34dvh)] sm:gap-2">
+				{tiles.map((tile) => <div class="aspect-square animate-pop rounded" style={tile} />)}
+			</div>
+			<div class="flex min-w-0 flex-[1_1_440px] flex-col gap-9">
+				<h1 class="animate-rise text-[clamp(44px,8.4vw,128px)] leading-[.92] font-medium tracking-[-.055em] [animation-delay:120ms]">
+					I build web &amp; AI apps that ship.
+				</h1>
+				<Cta href="#work" label="See projects worked" variant="outline" class="animate-rise [animation-delay:240ms]" />
+			</div>
+		</div>
+
+		<div class="flex animate-rise flex-wrap items-center justify-between gap-3.5 border-t border-[#262626] px-5 py-3.5 [animation-delay:420ms] sm:gap-6 sm:px-8 sm:py-[22px]">
+			<!-- Decorative barcode: hidden on phones, where it would take a whole row. -->
+			<div
+				aria-hidden="true"
+				class="hidden h-10 w-[150px] bg-[repeating-linear-gradient(90deg,#E8E8E8_0_2px,transparent_2px_4px,#E8E8E8_4px_5px,transparent_5px_9px,#E8E8E8_9px_12px,transparent_12px_14px)] sm:block"
+			>
+			</div>
+			<div class="flex max-w-[440px] items-center gap-4">
+				<svg class="shrink-0" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#BDBDBD" stroke-width="1.2" aria-hidden="true">
+					<circle cx="15" cy="15" r="13"></circle><ellipse cx="15" cy="15" rx="6" ry="13"></ellipse><path d="M2 15h26"></path>
+				</svg>
+				<p class="text-[15px] leading-[1.25] text-mist sm:text-[17px]">
+					{profile.role} based in Nepal. Figma designs to production-ready apps.
+				</p>
+			</div>
+			<div class="flex flex-col gap-1 border-l border-[#333333] pl-4">
+				<span class="lbl text-[#E0E0E0]"><span data-clock data-timezone={profile.timezone}>--:--:--</span> ({profile.timezoneLabel})</span>
+				<span class="flex items-center gap-2 text-[15px] text-mist">
+					{profile.since}
+					<span aria-hidden="true" class="live-dot relative size-[7px] rounded-full bg-live"></span>
+				</span>
+			</div>
+		</div>
+
+		<div aria-hidden="true" class="h-4 overflow-hidden bg-accent">
+			<div class="h-full w-[200%] animate-strip bg-[repeating-linear-gradient(90deg,rgba(0,0,0,.28)_0_1px,transparent_1px_9px)]"></div>
+		</div>
+	</div>
+</section>
+
+<script>
+	import { docTop, onScrollFrame } from '../scripts/scroll';
+
+	// Live clock in the owner's timezone.
+	const clock = document.querySelector<HTMLElement>('[data-clock]');
+	const now = () => {
+		try {
+			return new Date().toLocaleTimeString('en-GB', { timeZone: clock?.dataset.timezone, hour12: false });
+		} catch {
+			return '00:00:00';
+		}
+	};
+	if (clock) {
+		clock.textContent = now();
+		setInterval(() => (clock.textContent = now()), 1000);
+	}
+
+	// Highlight the nav link for whichever section sits under the top 40% of the viewport.
+	const links = [...document.querySelectorAll<HTMLElement>('[data-nav-link]')];
+	const anchors = [...document.querySelectorAll<HTMLElement>('[data-nav]')];
+	let active = '';
+	onScrollFrame(() => {
+		const mark = window.scrollY + window.innerHeight * 0.4;
+		let key = 'top';
+		for (const el of anchors) if (docTop(el) <= mark) key = el.dataset.nav ?? key;
+		if (key === active) return;
+		active = key;
+		for (const link of links) {
+			if (link.dataset.navLink === key) link.setAttribute('aria-current', 'true');
+			else link.removeAttribute('aria-current');
+		}
+	});
+</script>

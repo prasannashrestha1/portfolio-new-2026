@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+/* Styles for the sticky, scroll-driven Experience stepper. The section gets
+   [data-stepper] from its script only when the stepper fits the screen. */
+@custom-variant stepper (&:is([data-stepper], [data-stepper] *));
+/* Experience shows one role at a time: the scroll stepper (desktop) or the tap accordion (smaller screens). */
+@custom-variant single (&:is([data-stepper] *, [data-accordion] *));
+@custom-variant compact (&:is([data-compact] *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   --------------------------------------------------------------------------- */
+@theme {
+	--font-sans: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+	--color-ink: #0b0b0b;
+	--color-paper: #f2f2f2;
+	--color-accent: #e5461f;
+	--color-accent-deep: #c93a1b;
+	--color-accent-bright: #ff6a43;
+	--color-live: #2fbf71;
+	--color-muted: #555555;
+	--color-label: #6b6b6b;
+	--color-mist: #bdbdbd;
+	--color-rule: #dcdcdc;
+	--color-slot: #e2e2e2;
+
+	--ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+
+	--animate-rise: rise 900ms var(--ease-snap) both;
+	--animate-pop: pop 520ms var(--ease-snap) both;
+	--animate-strip: strip 24s linear infinite;
+
+	@keyframes rise {
+		from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+	}
+	@keyframes pop {
+		from { opacity: 0; transform: scale(0.85); }
+	}
+	@keyframes strip {
+		to { transform: translateX(-50%); }
+	}
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+@layer base {
+	html {
+		scroll-snap-type: y proximity;
+		scroll-behavior: smooth;
+		background-color: var(--color-paper);
+	}
+	@media (min-width: 40rem) {
+		html { scroll-snap-type: y mandatory; }
+	}
+	/* src/scripts/section-scroll.ts moves between sections itself on mouse/trackpad devices. */
+	html[data-section-scroll] { scroll-snap-type: none; }
+	body {
+		font-family: var(--font-sans);
+		color: var(--color-ink);
+		font-size: 16px;
+		line-height: 1.5;
+	}
+	a { color: var(--color-ink); }
+	a:hover { color: var(--color-accent-deep); }
+}
+
+/* ---------------------------------------------------------------------------
+   Small recipes reused across components (utilities still override these)
+   --------------------------------------------------------------------------- */
+@layer components {
+	/* Uppercase micro label */
+	.lbl {
+		font-size: 11px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+	@media (min-width: 40rem) {
+		.lbl { font-size: 13px; }
+	}
+
+	/* Pressable controls */
+	.press, .pill, .circ, .menu-btn {
+		transition:
+			transform 160ms var(--ease-snap),
+			background-color 200ms ease,
+			color 200ms ease;
+	}
+	.press:active, .pill:active, .circ:active, .menu-btn:active { transform: scale(0.97); }
+
+	.pill, .circ {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.pill { height: 44px; padding: 0 22px; border-radius: 999px; font-size: 15px; }
+	.circ { width: 44px; height: 44px; border-radius: 50%; }
+
+	.menu-btn {
+		display: inline-flex;
+		width: 44px;
+		height: 44px;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		padding: 0;
+		border: 1px solid #5a5a5a;
+		border-radius: 50%;
+		background: transparent;
+		color: #fff;
+		cursor: pointer;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.menu-btn:hover { background: #fff; color: var(--color-ink); }
+	}
+
+	/* Entrance: each container fades up once when it first comes into view (scripts/reveal.ts).
+	   Hidden only when JS is running (html.js), so the page is fully visible without it. */
+	.reveal {
+		transition:
+			opacity 700ms var(--ease-snap) var(--reveal-delay, 0ms),
+			transform 900ms var(--ease-snap) var(--reveal-delay, 0ms);
+	}
+	html.js .reveal:not(.is-revealed) {
+		opacity: 0;
+		transform: translateY(36px);
+	}
+
+	/* Page scroll progress bar */
+	.scroll-progress { display: none; }
+	@supports (animation-timeline: scroll()) {
+		.scroll-progress {
+			display: block;
+			transform-origin: left;
+			animation: grow linear both;
+			animation-timeline: scroll(root block);
+		}
+	}
+
+	/* Pulsing "available" dot */
+	.live-dot::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: var(--color-live);
+		animation: ping-out 1.8s var(--ease-snap) infinite;
+	}
+
+	/* Mobile menu */
+	.menu {
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 200ms ease, visibility 0s linear 200ms;
+	}
+	.menu.is-open {
+		opacity: 1;
+		visibility: visible;
+		transition: opacity 300ms var(--ease-snap);
+	}
+	.menu .menu-item {
+		opacity: 0;
+		transform: translateY(18px);
+		transition: opacity 150ms ease, transform 200ms var(--ease-snap), color 200ms ease;
+	}
+	.menu.is-open .menu-item {
+		opacity: 1;
+		transform: none;
+		transition: opacity 400ms ease, transform 550ms var(--ease-snap), color 200ms ease;
+	}
+	.menu.is-open nav .menu-item:nth-child(1) { transition-delay: 60ms, 60ms, 0s; }
+	.menu.is-open nav .menu-item:nth-child(2) { transition-delay: 100ms, 100ms, 0s; }
+	.menu.is-open nav .menu-item:nth-child(3) { transition-delay: 140ms, 140ms, 0s; }
+	.menu.is-open nav .menu-item:nth-child(4) { transition-delay: 180ms, 180ms, 0s; }
+	.menu.is-open nav .menu-item:nth-child(5) { transition-delay: 220ms, 220ms, 0s; }
+	.menu.is-open .menu-footer { transition-delay: 280ms, 280ms, 0s; }
+
+	/* Experience accordion */
+	.job-detail {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		transition: grid-template-rows 450ms var(--ease-snap), opacity 350ms ease;
+	}
+	.job-detail > div { overflow: hidden; }
+	[data-active] > .job-detail { grid-template-rows: 1fr; opacity: 1; }
+	/* Without JS (neither stepper nor accordion), every role is shown open. */
+	[data-experience]:not([data-stepper], [data-accordion]) .job-detail { grid-template-rows: 1fr; opacity: 1; }
+	/* The accordion keeps the tapped role in place itself; stop the browser shifting the page too. */
+	[data-accordion] { overflow-anchor: none; }
+	/* Compact stepper (narrow screens): only the current role is shown, swapped in as you scroll. */
+	[data-compact] [data-job]:not([data-active]) { display: none; }
+	[data-compact] [data-job][data-active] { animation: job-in 450ms var(--ease-snap) both; }
+	/* No animation while the script measures each step. */
+	[data-measuring] .job-detail { transition: none !important; }
+	[data-measuring] [data-job] { animation: none !important; }
+	.job-bar { transform-origin: left; transition: transform 450ms var(--ease-snap); }
+
+	/* Apps carousel */
+	.apps-track {
+		scrollbar-width: none;
+		scroll-behavior: smooth;
+		scroll-snap-type: x mandatory;
+	}
+	.apps-track::-webkit-scrollbar { display: none; }
+	.app-dot { transition: width 300ms var(--ease-snap), background-color 200ms ease; }
+}
+
+@keyframes grow {
+	from { transform: scaleX(0); }
+	to { transform: scaleX(1); }
+}
+@keyframes ping-out {
+	from { transform: scale(1); opacity: 0.7; }
+	to { transform: scale(2.8); opacity: 0; }
+}
+@keyframes fade {
+	from { opacity: 0; }
+}
+@keyframes job-in {
+	from { opacity: 0; transform: translateY(16px); }
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion: keep fades and colour changes, drop movement
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.animate-rise, .animate-pop {
+		animation: fade 400ms ease both;
+	}
+	html.js .reveal:not(.is-revealed) { transform: none; }
+	.reveal { transition: opacity 400ms ease var(--reveal-delay, 0ms); }
+	.animate-strip, .live-dot::after { animation: none; }
+	.press, .pill, .circ, .menu-btn { transition: background-color 200ms ease, color 200ms ease; }
+	.press:active, .pill:active, .circ:active, .menu-btn:active { transform: none; }
+	.menu .menu-item, .menu.is-open .menu-item { transform: none; }
+	.job-detail { transition: opacity 300ms ease; }
+	[data-compact] [data-job][data-active] { animation-name: fade; }
+	.job-bar { transition: none; }
+	.apps-track { scroll-behavior: auto; }
+	.app-dot { transition: background-color 200ms ease; }
+}

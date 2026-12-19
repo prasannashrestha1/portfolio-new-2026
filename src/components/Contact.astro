@@ -1,0 +1,80 @@
+---
+import { profile } from '../data/portfolio';
+import SectionLabel from './ui/SectionLabel.astro';
+
+const fields = [
+	{ label: 'Name', name: 'name', type: 'text', autocomplete: 'name' },
+	{ label: 'Email', name: 'email', type: 'email', autocomplete: 'email' },
+	{ label: 'Company', name: 'company', type: 'text', autocomplete: 'organization' },
+	{ label: 'Subject', name: 'subject', type: 'text', autocomplete: 'off' },
+];
+
+const inputClass =
+	'border-0 border-b border-[#4A4A4A] bg-transparent pt-1.5 pb-2.5 text-[16px] text-white outline-none transition-[border-color] duration-200 focus:border-accent';
+---
+
+<section id="contact" data-nav="contact" class="flex min-h-dvh snap-start p-2 sm:p-4">
+	<div class="flex flex-1 flex-wrap overflow-hidden rounded-md bg-white">
+		<div class="reveal flex flex-[1_1_400px] flex-col justify-center gap-7 px-5 pt-10 pb-8 sm:gap-11 sm:px-12 sm:py-16">
+			<SectionLabel num="05" text="Contact" />
+			<h2 class="text-[clamp(52px,7.4vw,112px)] leading-[.9] font-bold tracking-[-.06em]">Let's get<br />in touch</h2>
+			<p class="text-[20px] leading-[1.15] font-semibold tracking-[-.03em] sm:text-[26px]">
+				Need a Bubble or AI app<br />built? Say hello.
+			</p>
+			<div class="flex flex-col gap-[18px] text-[17px]">
+				<div class="flex flex-col gap-0.5">
+					<span class="text-[15px] text-label">Phone</span>
+					<a class="no-underline" href={profile.phone.href}>{profile.phone.label}</a>
+				</div>
+				<div class="flex flex-col gap-0.5">
+					<span class="text-[15px] text-label">Website</span>
+					<a class="underline" href={profile.website.href} target="_blank" rel="noopener">{profile.website.label} ↗</a>
+				</div>
+				<div class="flex flex-col gap-0.5">
+					<span class="text-[15px] text-label">Email</span>
+					<a class="no-underline" href={profile.email.href}>{profile.email.label}</a>
+				</div>
+				<div class="flex flex-col gap-0.5">
+					<span class="text-[15px] text-label">Based in</span>
+					<span>{profile.location}</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="reveal flex min-w-0 flex-[1_1_400px] flex-col border-l border-[#E6E6E6]">
+			<div class="flex flex-[1_1_auto] flex-wrap items-center gap-6 px-5 py-7 sm:px-12 sm:py-16">
+				<svg width="120" height="12" viewBox="0 0 120 12" fill="none" stroke="#0B0B0B" stroke-width="1.4" aria-hidden="true">
+					<path d="M0 6h118M112 1l6 5-6 5"></path>
+				</svg>
+				<p class="flex-[1_1_220px] text-[16px] leading-[1.45] text-muted">
+					Tell me what you're building: a new Bubble app, a Figma design to bring to life, or AI and API integrations to
+					add.
+				</p>
+			</div>
+			<!-- TODO: this form is not connected to anything yet (same as the original design). -->
+			<form aria-label="Contact form" class="flex flex-col gap-5 bg-ink px-5 pt-7 pb-8 text-white sm:gap-7 sm:px-12 sm:pt-10 sm:pb-12">
+				<h3 class="text-[22px] font-semibold tracking-[-.02em]">Contact</h3>
+				<div class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-x-8 gap-y-7">
+					{
+						fields.map((field) => (
+							<label class="flex flex-col gap-2 text-[14px] text-mist">
+								{field.label}
+								<input class={inputClass} type={field.type} name={field.name} autocomplete={field.autocomplete} />
+							</label>
+						))
+					}
+				</div>
+				<label class="flex flex-col gap-2 text-[14px] text-mist">
+					Tell me about your project
+					<textarea class={inputClass} name="message" rows="2"></textarea>
+				</label>
+				<button
+					class="press h-[52px] cursor-pointer rounded-xs border-0 bg-accent text-[16px] font-semibold text-ink hover:bg-accent-bright"
+					type="button"
+				>
+					Send message
+				</button>
+			</form>
+		</div>
+	</div>
+</section>

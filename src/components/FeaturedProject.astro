@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import type { FeaturedProject } from '../data/portfolio';
+
+interface Props {
+	project: FeaturedProject;
+	/** Put the visual on the left on wide screens (it still stacks under the card on mobile). */
+	reverse?: boolean;
+}
+
+const { project, reverse = false } = Astro.props;
+const { visual } = project;
+
+const details = [
+	{ key: 'Company', value: project.company },
+	{ key: 'Built with', value: project.builtWith },
+];
+---
+
+<div class:list={['group/row flex flex-1 gap-3', reverse ? 'flex-wrap-reverse' : 'flex-wrap']}>
+	<article class="reveal flex flex-[5_1_340px] flex-col justify-between gap-6 rounded-lg bg-white p-[22px] sm:gap-8 sm:p-8">
+		<div class="flex flex-col gap-5">
+			<div class="flex items-center gap-4">
+				<span
+					aria-hidden="true"
+					class="flex size-10 flex-[0_0_40px] items-center justify-center rounded-lg bg-ink font-bold text-white"
+				>
+					{project.initial}
+				</span>
+				<h3 class="text-[24px] font-medium tracking-[-.04em] sm:text-[30px]">{project.name}</h3>
+			</div>
+			<p class="text-[16px] leading-[1.4] text-muted sm:text-[17px]">{project.description}</p>
+		</div>
+		<div class="flex flex-col gap-2.5">
+			{
+				details.map((d) => (
+					<div class="flex items-baseline gap-3 text-[15px]">
+						<span class="lbl text-muted">{d.key}</span>
+						<i aria-hidden="true" class="flex-1 -translate-y-1 border-b border-[#E1E1E1]" />
+						<span>{d.value}</span>
+					</div>
+				))
+			}
+			<div class="flex items-baseline gap-3 text-[15px]">
+				<span class="lbl text-muted">Live</span>
+				<i aria-hidden="true" class="flex-1 -translate-y-1 border-b border-[#E1E1E1]"></i>
+				<a class="underline" href={project.live.href} target="_blank" rel="noopener">{project.live.label} ↗</a>
+			</div>
+		</div>
+	</article>
+
+	<!-- Visual: coloured panel with the app screenshot framed in the middle. -->
+	<div
+		class:list={[
+			'reveal flex flex-[7_1_420px] flex-col gap-6 rounded-lg p-[22px] sm:min-h-[340px] sm:gap-8 sm:p-8',
+			visual.surface,
+			reverse && 'order-first',
+		]}
+	>
+		<span class:list={['lbl', visual.labelTone]}>{visual.label}</span>
+		<div class="flex flex-1 items-center justify-center sm:pb-6">
+			<Image
+				src={visual.screenshot.src}
+				alt={visual.screenshot.alt}
+				widths={visual.screenshot.shape === 'tall' ? [340, 680] : [640, 960, 1400]}
+				sizes={visual.screenshot.shape === 'tall' ? '340px' : '(min-width: 1360px) 760px, (min-width: 900px) 56vw, 100vw'}
+				class:list={[
+					'block h-auto rounded-md shadow-[0_18px_50px_-12px_rgb(0_0_0/.35)] ring-1 ring-black/10 transition-transform duration-300 ease-snap motion-safe:group-hover/row:-translate-y-2',
+					visual.screenshot.shape === 'tall' ? 'w-[min(100%,340px)]' : 'w-full',
+				]}
+			/>
+		</div>
+	</div>
+</div>

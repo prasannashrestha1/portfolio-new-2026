@@ -1,0 +1,26 @@
+---
+// Renders an image when `src` is set, otherwise a grey placeholder box.
+interface Props {
+	src?: string | null;
+	alt?: string;
+	label: string;
+	class?: string;
+	fit?: 'cover' | 'contain';
+}
+
+const { src, alt = '', label, class: className, fit = 'cover' } = Astro.props;
+---
+
+{
+	src ? (
+		<img
+			src={src}
+			alt={alt}
+			loading="lazy"
+			decoding="async"
+			class:list={[className, fit === 'contain' ? 'object-contain' : 'object-cover']}
+		/>
+	) : (
+		<div class:list={[className, 'flex items-center justify-center bg-slot text-label']}>{label}</div>
+	)
+}

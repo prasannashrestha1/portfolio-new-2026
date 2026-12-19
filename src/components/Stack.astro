@@ -1,0 +1,35 @@
+---
+import { skills } from '../data/portfolio';
+import SectionLabel from './ui/SectionLabel.astro';
+import Tag from './ui/Tag.astro';
+---
+
+<section id="stack" data-nav="stack" class="flex min-h-dvh snap-start items-center border-t border-rule">
+	<div class="mx-auto flex max-w-[1360px] flex-1 flex-wrap px-8">
+		<!-- Title stays pinned while a long list scrolls past (only when the two columns sit side by side). -->
+		<div class="reveal flex flex-[1_1_300px] flex-col gap-5 pt-12 pb-4 sm:pt-14 sm:pr-8 sm:pb-10 min-[900px]:sticky min-[900px]:top-0 min-[900px]:self-start">
+			<SectionLabel num="04" text="Technical skills" />
+			<h2 class="text-[clamp(48px,6vw,88px)] leading-[.92] font-medium tracking-[-.06em]">Tools I<br />build with</h2>
+		</div>
+		<div class="flex min-w-0 flex-[2_1_520px] flex-col pb-10 sm:border-l sm:border-rule sm:pt-14">
+			{
+				skills.map((group, i) => (
+					<div
+						data-scroll-stop="end"
+						class="reveal flex flex-wrap items-center gap-2.5 border-t border-rule py-5 sm:gap-x-5 sm:gap-y-4 sm:pl-8"
+					>
+						<span class="lbl flex-[0_0_40px] text-accent-deep">{String(i + 1).padStart(2, '0')}</span>
+						<h3 class="flex-[0_0_100%] text-[24px] leading-[1.05] font-medium tracking-[-.035em] sm:flex-[0_0_220px] sm:text-[26px]">
+							{group.title}
+						</h3>
+						<div class="flex flex-[1_1_260px] flex-wrap gap-2">
+							{group.tags.map((tag) => (
+								<Tag {...tag} />
+							))}
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,57 @@
+---
+// A pill-shaped tag, optionally with an icon in a small circle. Icons are inlined as SVG at
+// build time, so no icon library is sent to the browser.
+import * as lucide from 'lucide-static';
+import * as simpleIcons from 'simple-icons';
+import type { SkillTag } from '../../data/portfolio';
+
+type Props = SkillTag;
+
+const { label, icon, image } = Astro.props;
+
+let brand: { path: string; hex: string } | undefined;
+let generic: string | undefined;
+
+if (!image && icon?.startsWith('si:')) {
+	const slug = icon.slice(3);
+	const key = `si${slug.charAt(0).toUpperCase()}${slug.slice(1)}`;
+	brand = (simpleIcons as unknown as Record<string, { path: string; hex: string }>)[key];
+	if (!brand) throw new Error(`Tag "${label}": no Simple Icons logo with slug "${slug}"`);
+} else if (!image && icon?.startsWith('lucide:')) {
+	const name = icon.slice(7);
+	const svg = (lucide as unknown as Record<string, string>)[name];
+	if (!svg) throw new Error(`Tag "${label}": no Lucide icon named "${name}"`);
+	generic = svg
+		.replace(/width="24"/, 'width="15"')
+		.replace(/height="24"/, 'height="15"')
+		.replace(/stroke-width="2"/, 'stroke-width="1.9" aria-hidden="true"');
+} else if (icon && !image) {
+	throw new Error(`Tag "${label}": icon must start with "si:" or "lucide:"`);
+}
+
+const hasIcon = Boolean(image || brand || generic);
+---
+
+{
+	hasIcon ? (
+		<span class="inline-flex items-center gap-2 rounded-full bg-white py-1 pr-3 pl-1 text-[13px] font-medium text-ink sm:py-[5px] sm:pr-3.5 sm:pl-[5px] sm:text-[14px]">
+			<span
+				aria-hidden="true"
+				class="flex size-[26px] flex-[0_0_26px] items-center justify-center overflow-hidden rounded-full bg-[#F0F0F0] text-[#5C5C5C]"
+			>
+				{image && <img src={image} alt="" class="size-full object-contain" />}
+				{brand && (
+					<svg width="14" height="14" viewBox="0 0 24 24" fill={`#${brand.hex}`} aria-hidden="true">
+						<path d={brand.path} />
+					</svg>
+				)}
+				{generic && <Fragment set:html={generic} />}
+			</span>
+			{label}
+		</span>
+	) : (
+		<span class="rounded-full bg-white px-3 py-1.5 text-[13px] font-medium text-ink sm:px-3.5 sm:py-[7px] sm:text-[14px]">
+			{label}
+		</span>
+	)
+}

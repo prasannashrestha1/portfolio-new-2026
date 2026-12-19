@@ -1,0 +1,69 @@
+---
+import { profile, sections } from '../data/portfolio';
+---
+
+<div
+	id="menu"
+	class="menu fixed inset-0 z-50 flex flex-col bg-ink px-5 pt-4 pb-7 text-white"
+	role="dialog"
+	aria-modal="true"
+	aria-label="Menu"
+>
+	<div class="flex items-center justify-between py-2">
+		<a href="#top" data-menu-close class="text-[20px] font-semibold tracking-[-.03em] text-white no-underline">
+			{profile.name}<span class="text-accent">.</span>
+		</a>
+		<button id="menu-close" class="menu-btn" type="button" aria-label="Close menu">
+			<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+				<path d="M3 3l10 10M13 3 3 13"></path>
+			</svg>
+		</button>
+	</div>
+
+	<nav aria-label="Menu links" class="flex flex-1 flex-col justify-center gap-1.5">
+		{
+			sections.map((section, i) => (
+				<a
+					class="menu-item flex items-baseline gap-4 text-[clamp(40px,11vw,72px)] leading-[1.08] font-medium tracking-[-.05em] text-white no-underline hover:text-accent"
+					href={`#${section.id}`}
+					data-menu-close
+				>
+					<span class="lbl text-[12px] text-accent">{String(i + 1).padStart(2, '0')}</span>
+					{section.label}
+				</a>
+			))
+		}
+	</nav>
+
+	<div class="menu-item menu-footer flex flex-wrap items-center justify-between gap-4 border-t border-[#262626] pt-5">
+		<span class="text-[15px] text-mist">{profile.since} <span class="text-live">●</span></span>
+		<a class="pill bg-white text-ink hover:text-ink" href="#contact" data-menu-close>Get in touch</a>
+	</div>
+</div>
+
+<script>
+	const menu = document.getElementById('menu');
+	const openButton = document.getElementById('menu-open');
+	const closeButton = document.getElementById('menu-close');
+
+	if (menu) {
+		const setOpen = (open: boolean) => {
+			if (menu.classList.contains('is-open') === open) return;
+			menu.classList.toggle('is-open', open);
+			openButton?.setAttribute('aria-expanded', String(open));
+			document.documentElement.style.overflow = open ? 'hidden' : '';
+			(open ? closeButton : openButton)?.focus({ preventScroll: true });
+		};
+
+		openButton?.addEventListener('click', () => setOpen(true));
+		closeButton?.addEventListener('click', () => setOpen(false));
+		menu.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape') setOpen(false);
+		});
+		// The menu only exists on narrow screens; close it if the window grows past that.
+		window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
+			if (event.matches) setOpen(false);
+		});
+	}
+</script>

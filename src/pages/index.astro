@@ -1,0 +1,29 @@
+---
+import About from '../components/About.astro';
+import Academic from '../components/Academic.astro';
+import Contact from '../components/Contact.astro';
+import Experience from '../components/Experience.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import MobileMenu from '../components/MobileMenu.astro';
+import MoreApps from '../components/MoreApps.astro';
+import Stack from '../components/Stack.astro';
+import Work from '../components/Work.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<div aria-hidden="true" class="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-40 h-[3px] bg-accent"></div>
+	<MobileMenu />
+	<main>
+		<Hero />
+		<About />
+		<Work />
+		<MoreApps />
+		<Academic />
+		<Experience />
+		<Stack />
+		<Contact />
+	</main>
+	<Footer />
+</Layout>

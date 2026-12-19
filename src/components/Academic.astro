@@ -1,0 +1,38 @@
+---
+import { academic } from '../data/portfolio';
+import SectionLabel from './ui/SectionLabel.astro';
+---
+
+<section
+	id="academic-projects"
+	data-nav="work"
+	class="mx-auto flex min-h-dvh max-w-[1360px] snap-start flex-col justify-center gap-7 px-5 py-12 sm:gap-10 sm:px-8"
+>
+	<div class="reveal flex flex-col gap-4">
+		<SectionLabel num="02" text="Projects worked · 5/5" />
+		<h2 class="text-[clamp(44px,5.4vw,80px)] leading-[.92] font-medium tracking-[-.055em]">Academic &amp; internal</h2>
+	</div>
+	<div class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3">
+		{
+			academic.map((item) => (
+				<article
+					class:list={[
+						'reveal flex min-h-[280px] flex-col justify-between gap-6 rounded-lg p-[22px] sm:p-8',
+						item.dark ? 'bg-ink text-white' : 'bg-white',
+					]}
+				>
+					<span class:list={['lbl', item.dark ? 'text-mist' : 'text-muted']}>{item.tag}</span>
+					<div class="flex flex-col gap-3">
+						<h3 class="text-[28px] font-medium tracking-[-.04em]">{item.name}</h3>
+						<p class:list={['text-[16px] leading-[1.4]', item.dark ? 'text-mist' : 'text-muted']}>{item.description}</p>
+						{item.href && (
+							<a class="text-[15px] font-semibold underline" href={item.href} target="_blank" rel="noopener">
+								View live ↗
+							</a>
+						)}
+					</div>
+				</article>
+			))
+		}
+	</div>
+</section>

@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { profile, stats } from '../data/portfolio';
+import Cta from './ui/Cta.astro';
+import ImageSlot from './ui/ImageSlot.astro';
+import SectionLabel from './ui/SectionLabel.astro';
+---
+
+<section
+	id="about"
+	data-nav="about"
+	class="mx-auto flex min-h-dvh max-w-[1360px] snap-start flex-col justify-center gap-7 px-5 py-12 sm:gap-14 sm:px-8 sm:py-16"
+>
+	<div class="reveal flex flex-wrap items-start gap-8">
+		<SectionLabel num="01" text="About" class="flex-[0_0_120px]" />
+		<div class="flex min-w-0 flex-[1_1_520px] flex-col gap-9">
+			<h2 class="max-w-[900px] text-[clamp(28px,3.6vw,48px)] leading-[1.05] font-medium tracking-[-.04em]">
+				A Full-Stack Bubble and AI Developer who turns Figma designs into fast, responsive web apps, and wires in AI
+				with the OpenAI and Gemini APIs.
+			</h2>
+			<Cta href="#experience" label="My experience" variant="solid" />
+		</div>
+		<span class="text-[clamp(32px,4vw,56px)] leading-none font-medium tracking-[-.05em]">Dev©26</span>
+	</div>
+
+	<!--
+		Wide screens (1280px+): photo | two stats | bio (the widest part) in one row.
+		Narrower: full-width photo (same height as before), then the stats together in a row, then the bio.
+	-->
+	<div class="reveal flex flex-col gap-8 border-t border-rule pt-8 sm:gap-10 min-[1280px]:flex-row min-[1280px]:items-start">
+		{
+			profile.photo ? (
+				<Image
+					src={profile.photo}
+					alt={`Portrait of ${profile.name}`}
+					widths={[400]}
+					sizes="(min-width: 1280px) 400px, 100vw"
+					class="h-[min(300px,calc((100vw-40px)*.75))] w-full rounded-lg object-cover object-[50%_25%] min-[1280px]:aspect-[4/3] min-[1280px]:h-auto min-[1280px]:flex-[0_1_400px] min-[1280px]:object-[50%_20%]"
+				/>
+			) : (
+				<ImageSlot
+					label="Your photo"
+					class="h-[min(300px,calc((100vw-40px)*.75))] w-full rounded-lg text-[13px] min-[1280px]:aspect-[4/3] min-[1280px]:h-auto min-[1280px]:flex-[0_1_400px]"
+				/>
+			)
+		}
+		<div class="flex flex-wrap gap-x-5 gap-y-8 sm:gap-x-10 min-[1280px]:flex-[0_0_320px]">
+			{
+				stats.map((stat) => (
+					<div class="flex flex-[1_1_90px] flex-col gap-2.5 sm:flex-[1_1_140px]">
+						<span class="text-[52px] leading-[.9] font-medium tracking-[-.05em] sm:text-[80px]">{stat.value}</span>
+						<span class="lbl text-muted">
+							{stat.label[0]}
+							<br />
+							{stat.label[1]}
+						</span>
+					</div>
+				))
+			}
+		</div>
+		<div class="flex max-w-[880px] flex-col gap-4 min-[1280px]:max-w-none min-[1280px]:flex-[3_1_400px]">
+			<p class="text-[16px] leading-[1.35] tracking-[-.01em] text-muted sm:text-[19px]">
+				Computer Science student with hands-on experience in Bubble apps, API and webhook integrations, AI integration
+				with the OpenAI and Gemini APIs, and performance optimization. I care about fast execution, clean design and
+				user-focused products, and I do my best work in fast-moving, product-driven teams.
+			</p>
+			<p class="text-[16px] leading-[1.4] text-muted">
+				<span class="font-semibold text-ink">Education:</span> Bachelor's in Information Management, Morgan International
+				College, Kathmandu (Tribhuvan University), 2019–2024.
+			</p>
+		</div>
+	</div>
+</section>

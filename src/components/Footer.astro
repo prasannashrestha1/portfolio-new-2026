@@ -1,0 +1,115 @@
+---
+import { footerColumns, profile } from '../data/portfolio';
+
+const linkClass = 'text-white no-underline transition-colors duration-200 hover:text-accent';
+---
+
+<footer class="snap-end px-4 pb-4">
+	<div class="reveal overflow-hidden rounded-b-md bg-[#111111] text-white">
+		<div
+			aria-hidden="true"
+			class="h-4 bg-[#D2401C] bg-[repeating-linear-gradient(90deg,rgba(255,255,255,.22)_0_1px,transparent_1px_9px)]"
+		>
+		</div>
+
+		<div class="mx-auto flex max-w-[1360px] flex-col gap-10 px-5 pt-10 pb-6 sm:gap-16 sm:px-10 sm:pt-[72px] sm:pb-8">
+			<div class="flex flex-wrap gap-12">
+				<div class="flex max-w-[400px] flex-[1_1_320px] flex-col justify-between gap-12">
+					<div class="flex flex-col gap-4">
+						<a href="#top" class="flex items-center gap-2.5 text-[24px] font-semibold tracking-[-.035em] text-white no-underline">
+							<span aria-hidden="true" class="grid w-[22px] grid-cols-2 gap-[3px]">
+								<span class="aspect-square rounded-xs bg-white"></span>
+								<span class="aspect-square rounded-xs bg-white"></span>
+								<span class="aspect-square rounded-xs bg-accent"></span>
+								<span class="aspect-square rounded-xs bg-white"></span>
+							</span>
+							{profile.name}
+						</a>
+						<p class="text-[15px] leading-[1.45] text-[#A8A8A8]">
+							{profile.role} from Nepal, building, testing and launching web and AI apps on Bubble.io since 2024.
+						</p>
+					</div>
+
+					<!-- TODO: the newsletter form is not connected to anything yet (same as the original design). -->
+					<form aria-label="Newsletter" class="flex flex-col gap-3">
+						<p class="text-[18px] leading-[1.25] font-semibold tracking-[-.02em]">
+							Get occasional notes on Bubble.io builds, AI and integrations.
+						</p>
+						<label class="lbl text-[12px] text-[#A8A8A8]" for="nl-email">Email address</label>
+						<div class="flex items-center rounded-full border border-[#333333] py-1 pr-1 pl-[18px]">
+							<input
+								id="nl-email"
+								type="email"
+								placeholder="Enter your email…"
+								autocomplete="email"
+								class="min-w-0 flex-1 border-0 bg-transparent text-[15px] text-white outline-none"
+							/>
+							<button
+								class="press h-10 cursor-pointer rounded-full border-0 bg-white px-[18px] text-[14px] font-semibold text-ink"
+								type="button"
+							>
+								Subscribe
+							</button>
+						</div>
+						<p class="text-[13px] text-[#A8A8A8]">No spam. Your email is never shared.</p>
+					</form>
+				</div>
+
+				<div class="flex flex-[2_1_520px] flex-col justify-between gap-12">
+					<div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-8">
+						{
+							footerColumns.map((column) => (
+								<nav aria-label={column.title} class="flex flex-col gap-4">
+									<span class="lbl text-[12px] text-[#A8A8A8]">{column.title}</span>
+									<div class="flex flex-col gap-2 text-[15px] font-medium sm:text-[17px]">
+										{column.links.map((link) => (
+											<a class={linkClass} href={link.href}>
+												{link.label}
+											</a>
+										))}
+									</div>
+								</nav>
+							))
+						}
+						<div class="flex flex-col gap-4">
+							<span class="lbl text-[12px] text-[#A8A8A8]">Get in touch</span>
+							<div class="flex flex-col gap-2 text-[15px] font-medium sm:text-[17px]">
+								<a class={linkClass} href={profile.phone.href}>{profile.phone.label}</a>
+								<a class={linkClass} href={profile.website.href} target="_blank" rel="noopener">{profile.website.short}</a>
+								<span>Nepal · Remote</span>
+							</div>
+						</div>
+					</div>
+
+					<nav aria-label="Social" class="flex flex-col gap-3.5">
+						<span class="lbl text-[12px] text-[#A8A8A8]">Social</span>
+						<div class="flex flex-wrap items-center gap-x-7 gap-y-3 text-[18px] font-medium">
+							{
+								profile.socials.map((social, i) => (
+									<>
+										{i > 0 && (
+											<span aria-hidden="true" class="text-label">
+												/
+											</span>
+										)}
+										<a class={linkClass} href={social.href}>
+											{social.label}
+										</a>
+									</>
+								))
+							}
+						</div>
+					</nav>
+				</div>
+			</div>
+
+			<div class="flex flex-wrap justify-center gap-x-3.5 gap-y-1.5 border-t border-[#2A2A2A] pt-6 text-center text-[14px] text-[#A8A8A8]">
+				<span>© 2026 <span class="text-white">{profile.name}</span></span>
+				<span aria-hidden="true">|</span>
+				<span>Designed &amp; built by <span class="text-white">Prasanna</span></span>
+				<span aria-hidden="true">|</span>
+				<span>{profile.role}</span>
+			</div>
+		</div>
+	</div>
+</footer>

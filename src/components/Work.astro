@@ -1,0 +1,38 @@
+---
+import { featured } from '../data/portfolio';
+import FeaturedProject from './FeaturedProject.astro';
+import SectionLabel from './ui/SectionLabel.astro';
+
+const [first, ...rest] = featured;
+---
+
+<section
+	id={first.id}
+	data-nav="work"
+	class="mx-auto flex min-h-dvh max-w-[1360px] snap-start flex-col gap-7 px-5 py-12 sm:gap-10 sm:px-8"
+>
+	<div class="reveal flex flex-wrap items-end justify-between gap-8">
+		<h2 class="text-[clamp(52px,7vw,104px)] leading-[.9] font-medium tracking-[-.06em]">Projects<br />worked</h2>
+		<div class="flex flex-[0_1_380px] flex-col gap-5">
+			<SectionLabel num="02" text="Projects worked · 1/5" />
+			<p class="text-[16px] leading-[1.4] text-muted sm:text-[17px]">
+				Web apps I've built and launched on Bubble.io, at Lightning Ventures and Z Studioo.
+			</p>
+		</div>
+		<span class="text-[clamp(44px,5.4vw,80px)] leading-none font-medium tracking-[-.06em]">©26</span>
+	</div>
+	<FeaturedProject project={first} />
+</section>
+
+{
+	rest.map((project, i) => (
+		<section
+			id={project.id}
+			data-nav="work"
+			class="mx-auto flex min-h-dvh max-w-[1360px] snap-start flex-col gap-7 px-5 py-12 sm:gap-6 sm:px-8"
+		>
+			<SectionLabel num="02" text={`Projects worked · ${i + 2}/5`} />
+			<FeaturedProject project={project} reverse={i % 2 === 0} />
+		</section>
+	))
+}

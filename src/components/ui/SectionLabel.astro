@@ -1,0 +1,13 @@
+---
+interface Props {
+	num: string;
+	text: string;
+	class?: string;
+}
+
+const { num, text, class: className } = Astro.props;
+---
+
+<span class:list={['lbl text-label', className]}>
+	{num} <span class="text-accent-deep">|</span> <span class="text-ink">{text}</span>
+</span>

@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import { moreApps } from '../data/portfolio';
+import ImageSlot from './ui/ImageSlot.astro';
+import SectionLabel from './ui/SectionLabel.astro';
+---
+
+<section
+	id="more-projects"
+	data-nav="work"
+	class="mx-auto flex min-h-dvh max-w-[1360px] snap-start flex-col justify-center gap-7 px-5 py-12 sm:gap-10 sm:px-8"
+>
+	<div class="reveal flex flex-wrap items-end justify-between gap-6">
+		<div class="flex flex-col gap-4">
+			<SectionLabel num="02" text="Projects worked · 4/5" />
+			<h2 class="text-[clamp(44px,5.4vw,80px)] leading-[.92] font-medium tracking-[-.055em]">More apps at Z Studioo</h2>
+		</div>
+		<div class="flex items-center gap-4">
+			<div class="flex items-center gap-1.5">
+				{
+					moreApps.map((_, i) => (
+						<button
+							type="button"
+							data-app-dot={i}
+							data-active={i === 0 ? '' : undefined}
+							aria-current={i === 0 ? 'true' : 'false'}
+							aria-label={`Show app ${i + 1}`}
+							class="app-dot h-2 w-2 cursor-pointer rounded-full border-0 bg-mist p-0 data-[active]:w-6 data-[active]:bg-accent"
+						/>
+					))
+				}
+			</div>
+			<button
+				type="button"
+				data-apps-prev
+				aria-label="Previous app"
+				class="circ cursor-pointer border border-ink bg-transparent text-ink hover:bg-[#2A2A2A] hover:text-white"
+			>
+				<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 2 4 7l5 5"></path></svg>
+			</button>
+			<button
+				type="button"
+				data-apps-next
+				aria-label="Next app"
+				class="circ cursor-pointer border border-ink bg-transparent text-ink hover:bg-[#2A2A2A] hover:text-white"
+			>
+				<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 2 5 5-5 5"></path></svg>
+			</button>
+		</div>
+	</div>
+
+	<div data-apps-root data-reveal-group>
+		<div id="apps-track" role="region" aria-label="More apps carousel" class="apps-track flex gap-3 overflow-x-auto overflow-y-hidden pb-1">
+			{
+				moreApps.map((app) => (
+					<article class="reveal flex flex-[0_0_clamp(280px,40vw,520px)] snap-start flex-col overflow-hidden rounded-lg bg-white">
+						<div class="relative aspect-[4/3] w-full bg-slot">
+							{app.image ? (
+								<Image
+									src={app.image.src}
+									alt={app.image.alt}
+									widths={[480, 800, 1100]}
+									sizes="(min-width: 1300px) 520px, (min-width: 700px) 40vw, 280px"
+									class:list={[
+										'absolute inset-0 size-full object-cover',
+										app.image.position === 'left' ? 'object-left' : 'object-center',
+									]}
+								/>
+							) : (
+								<ImageSlot label="Project image" class="absolute inset-0 size-full text-[13px]" />
+							)}
+							<span class="lbl absolute top-4 left-4 rounded-full bg-white px-2.5 py-1.5 text-[12px] text-ink">{app.category}</span>
+						</div>
+						<div class="flex flex-col gap-6 p-[22px] sm:gap-3 sm:px-8 sm:pt-7 sm:pb-8">
+							<h3 class="text-[28px] font-medium tracking-[-.04em]">{app.name}</h3>
+							<p class="text-[16px] leading-[1.4] text-muted">{app.description}</p>
+							<a class="text-[15px] font-semibold underline" href={app.link.href} target="_blank" rel="noopener">
+								{app.link.label} ↗
+							</a>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	import { prefersReducedMotion } from '../scripts/scroll';
+
+	const track = document.getElementById('apps-track');
+	const root = track?.closest<HTMLElement>('[data-apps-root]');
+
+	if (track && root) {
+		const GAP = 12;
+		const dots = [...document.querySelectorAll<HTMLButtonElement>('[data-app-dot]')];
+		const itemWidth = () => {
+			const first = track.children[0];
+			return first ? first.getBoundingClientRect().width + GAP : track.clientWidth;
+		};
+		const maxScroll = () => track.scrollWidth - track.clientWidth;
+
+		// Step one card, wrapping around at either end.
+		const step = (direction: 1 | -1) => {
+			if (direction > 0 && track.scrollLeft >= maxScroll() - 4) track.scrollTo({ left: 0 });
+			else if (direction < 0 && track.scrollLeft <= 4) track.scrollTo({ left: maxScroll() });
+			else track.scrollBy({ left: direction * itemWidth() });
+		};
+		const goTo = (i: number) => track.scrollTo({ left: Math.min(i * itemWidth(), maxScroll()) });
+
+		let current = 0;
+		const syncDots = () => {
+			const count = track.children.length;
+			let i = Math.round(track.scrollLeft / itemWidth());
+			if (track.scrollLeft >= maxScroll() - 4) i = count - 1;
+			i = Math.max(0, Math.min(count - 1, i));
+			if (i === current) return;
+			current = i;
+			dots.forEach((dot, k) => {
+				dot.toggleAttribute('data-active', k === i);
+				dot.setAttribute('aria-current', String(k === i));
+			});
+		};
+
+		track.addEventListener('scroll', syncDots, { passive: true });
+		dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+		document.querySelector('[data-apps-prev]')?.addEventListener('click', () => step(-1));
+		document.querySelector('[data-apps-next]')?.addEventListener('click', () => step(1));
+
+		// Autoplay, paused while the user is hovering, focused or touching the carousel.
+		let paused = false;
+		let resumeTimer: ReturnType<typeof setTimeout> | undefined;
+		const pause = () => {
+			clearTimeout(resumeTimer);
+			paused = true;
+		};
+		const resume = () => (paused = false);
+		root.addEventListener('mouseenter', pause);
+		root.addEventListener('mouseleave', resume);
+		root.addEventListener('focusin', pause);
+		root.addEventListener('focusout', resume);
+		root.addEventListener(
+			'touchstart',
+			() => {
+				pause();
+				resumeTimer = setTimeout(resume, 6000);
+			},
+			{ passive: true },
+		);
+
+		const menu = document.getElementById('menu');
+		setInterval(() => {
+			if (paused || document.hidden || menu?.classList.contains('is-open') || prefersReducedMotion()) return;
+			step(1);
+		}, 3800);
+	}
+</script>
