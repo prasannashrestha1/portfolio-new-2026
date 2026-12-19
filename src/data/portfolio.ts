@@ -27,8 +27,7 @@ export const profile = {
 		short: 'prasannashrestha230.com.np',
 		href: 'https://www.prasannashrestha230.com.np',
 	},
-	// TODO: replace with your real email address.
-	email: { label: '[your@email.com]', href: 'mailto:you@example.com' },
+	email: { label: 'shresthaprasanna230@gmail.com', href: 'mailto:shresthaprasanna230@gmail.com' },
 	photo: profilePhoto as ImageMetadata | null,
 	// TODO: replace with your real profile URLs.
 	socials: [
