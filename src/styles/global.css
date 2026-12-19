@@ -268,3 +268,21 @@
 	.apps-track { scroll-behavior: auto; }
 	.app-dot { transition: background-color 200ms ease; }
 }
+
+/* Contact form toast: slides up on show, leaves a little faster than it arrives. */
+.toast {
+	opacity: 0;
+	transform: translateY(16px);
+	visibility: hidden;
+	transition: opacity 200ms ease, transform 200ms var(--ease-snap), visibility 0s linear 200ms;
+}
+.toast.is-visible {
+	opacity: 1;
+	transform: none;
+	visibility: visible;
+	pointer-events: auto;
+	transition: opacity 300ms var(--ease-snap), transform 300ms var(--ease-snap), visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+	.toast, .toast.is-visible { transform: none; }
+}

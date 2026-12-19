@@ -29,12 +29,17 @@ export const profile = {
 	},
 	email: { label: 'shresthaprasanna230@gmail.com', href: 'mailto:shresthaprasanna230@gmail.com' },
 	photo: profilePhoto as ImageMetadata | null,
-	// TODO: replace with your real profile URLs.
 	socials: [
-		{ label: '[LinkedIn]', href: '#contact' },
-		{ label: '[GitHub]', href: '#contact' },
-		{ label: '[X / Twitter]', href: '#contact' },
+		{ label: '[LinkedIn]', href: 'https://www.linkedin.com/in/prasanna-shrestha-7673261a0/' },
+		{ label: '[GitHub]', href: 'https://github.com/prasannashrestha1' },
 	],
+};
+
+// The contact form sends its messages through Web3Forms (https://web3forms.com).
+// Get a free access key there with the email address that should receive the messages,
+// then paste it below. The key is meant to sit in the page, so it is safe to commit.
+export const contactForm = {
+	accessKey: '',
 };
 
 export const sections = [

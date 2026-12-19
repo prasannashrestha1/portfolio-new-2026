@@ -1,5 +1,5 @@
 ---
-import { profile } from '../data/portfolio';
+import { contactForm, profile } from '../data/portfolio';
 import SectionLabel from './ui/SectionLabel.astro';
 
 const fields = [
@@ -10,7 +10,8 @@ const fields = [
 ];
 
 const inputClass =
-	'border-0 border-b border-[#4A4A4A] bg-transparent pt-1.5 pb-2.5 text-[16px] text-white outline-none transition-[border-color] duration-200 focus:border-accent';
+	'border-0 border-b border-[#4A4A4A] bg-transparent pt-1.5 pb-2.5 text-[16px] text-white outline-none transition-[border-color] duration-200 focus:border-accent aria-invalid:border-accent-bright';
+const errorClass = 'min-h-[18px] text-[13px] leading-[18px] text-accent-bright';
 ---
 
 <section id="contact" data-nav="contact" class="flex min-h-dvh snap-start p-2 sm:p-4">
@@ -51,30 +52,202 @@ const inputClass =
 					add.
 				</p>
 			</div>
-			<!-- TODO: this form is not connected to anything yet (same as the original design). -->
-			<form aria-label="Contact form" class="flex flex-col gap-5 bg-ink px-5 pt-7 pb-8 text-white sm:gap-7 sm:px-12 sm:pt-10 sm:pb-12">
+			<form
+				aria-label="Contact form"
+				novalidate
+				data-contact-form
+				data-access-key={contactForm.accessKey}
+				class="flex flex-col gap-5 bg-ink px-5 pt-7 pb-8 text-white sm:gap-7 sm:px-12 sm:pt-10 sm:pb-12"
+			>
 				<h3 class="text-[22px] font-semibold tracking-[-.02em]">Contact</h3>
-				<div class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-x-8 gap-y-7">
+				<p class="-mt-2 text-[13px] text-mist sm:-mt-4">All fields are required.</p>
+				<div class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-x-8 gap-y-5">
 					{
 						fields.map((field) => (
-							<label class="flex flex-col gap-2 text-[14px] text-mist">
-								{field.label}
-								<input class={inputClass} type={field.type} name={field.name} autocomplete={field.autocomplete} />
-							</label>
+							<div class="flex flex-col gap-2">
+								<label for={`contact-${field.name}`} class="text-[14px] text-mist">
+									{field.label}
+									<span aria-hidden="true" class="text-accent-bright">*</span>
+								</label>
+								<input
+									id={`contact-${field.name}`}
+									class={inputClass}
+									type={field.type}
+									name={field.name}
+									autocomplete={field.autocomplete}
+									required
+									aria-describedby={`contact-${field.name}-error`}
+								/>
+								<p id={`contact-${field.name}-error`} class={errorClass} />
+							</div>
 						))
 					}
 				</div>
-				<label class="flex flex-col gap-2 text-[14px] text-mist">
-					Tell me about your project
-					<textarea class={inputClass} name="message" rows="2"></textarea>
-				</label>
+				<div class="flex flex-col gap-2">
+					<label for="contact-message" class="text-[14px] text-mist">
+						Tell me about your project
+						<span aria-hidden="true" class="text-accent-bright">*</span>
+					</label>
+					<textarea
+						id="contact-message"
+						class={inputClass}
+						name="message"
+						rows="2"
+						required
+						aria-describedby="contact-message-error"></textarea>
+					<p id="contact-message-error" class={errorClass}></p>
+				</div>
+				<!-- Hidden from people; spam bots that tick it get rejected by Web3Forms. -->
+				<input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 				<button
-					class="press h-[52px] cursor-pointer rounded-xs border-0 bg-accent text-[16px] font-semibold text-ink hover:bg-accent-bright"
-					type="button"
+					class="press h-[52px] cursor-pointer rounded-xs border-0 bg-accent text-[16px] font-semibold text-ink hover:bg-accent-bright disabled:cursor-wait disabled:opacity-70"
+					type="submit"
+					data-submit
 				>
 					Send message
 				</button>
 			</form>
 		</div>
 	</div>
+
+	<div
+		data-toast
+		role="status"
+		aria-live="polite"
+		class="toast pointer-events-none fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-[420px] items-start gap-3 rounded-md bg-ink p-4 text-white shadow-[0_24px_48px_-20px_rgb(0_0_0/0.55)] sm:bottom-6"
+	>
+		<span data-toast-icon class="mt-px grid size-6 shrink-0 place-items-center rounded-full bg-live text-ink" aria-hidden="true">
+			<svg data-icon="success" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+			<svg data-icon="error" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 6v7M12 17.5v.5"></path></svg>
+		</span>
+		<div class="flex min-w-0 flex-1 flex-col gap-0.5">
+			<p data-toast-title class="text-[15px] font-semibold"></p>
+			<p data-toast-body class="text-[14px] leading-[1.4] text-mist"></p>
+		</div>
+		<button
+			type="button"
+			data-toast-close
+			class="-m-1 grid size-8 shrink-0 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-mist hover:text-white"
+			aria-label="Dismiss"
+		>
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+		</button>
+	</div>
 </section>
+
+<script>
+	const ENDPOINT = 'https://api.web3forms.com/submit';
+	const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	const LABELS: Record<string, string> = {
+		name: 'your name',
+		email: 'your email',
+		company: 'your company',
+		subject: 'a subject',
+		message: 'a few words about your project',
+	};
+
+	const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+	const toast = document.querySelector<HTMLElement>('[data-toast]');
+
+	let hideTimer: number | undefined;
+
+	function showToast(kind: 'success' | 'error', title: string, body: string) {
+		if (!toast) return;
+		toast.dataset.kind = kind;
+		toast.querySelector('[data-toast-title]')!.textContent = title;
+		toast.querySelector('[data-toast-body]')!.textContent = body;
+		toast.querySelector('[data-icon="success"]')!.classList.toggle('hidden', kind !== 'success');
+		toast.querySelector('[data-icon="error"]')!.classList.toggle('hidden', kind !== 'error');
+		const icon = toast.querySelector<HTMLElement>('[data-toast-icon]')!;
+		icon.classList.toggle('bg-live', kind === 'success');
+		icon.classList.toggle('bg-accent', kind === 'error');
+		toast.classList.add('is-visible');
+		window.clearTimeout(hideTimer);
+		hideTimer = window.setTimeout(hideToast, kind === 'success' ? 6000 : 8000);
+	}
+
+	function hideToast() {
+		window.clearTimeout(hideTimer);
+		toast?.classList.remove('is-visible');
+	}
+
+	toast?.querySelector('[data-toast-close]')?.addEventListener('click', hideToast);
+
+	if (form) {
+		const controls = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]'));
+		const button = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+		let attempted = false;
+
+		const problemWith = (control: HTMLInputElement | HTMLTextAreaElement) => {
+			const value = control.value.trim();
+			if (!value) return `Please enter ${LABELS[control.name] ?? 'this field'}.`;
+			if (control.name === 'email' && !EMAIL_PATTERN.test(value)) return 'Please enter a valid email address.';
+			return '';
+		};
+
+		const check = (control: HTMLInputElement | HTMLTextAreaElement) => {
+			const problem = problemWith(control);
+			const error = document.getElementById(`${control.id}-error`);
+			if (error) error.textContent = problem;
+			if (problem) control.setAttribute('aria-invalid', 'true');
+			else control.removeAttribute('aria-invalid');
+			return !problem;
+		};
+
+		// After the first try, errors clear (or appear) as the visitor types.
+		controls.forEach((control) => control.addEventListener('input', () => attempted && check(control)));
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			attempted = true;
+			const invalid = controls.filter((control) => !check(control));
+			if (invalid.length) {
+				invalid[0].focus();
+				return;
+			}
+
+			const accessKey = form.dataset.accessKey;
+			if (!accessKey) {
+				console.warn('Contact form: add your Web3Forms access key to contactForm in src/data/portfolio.ts');
+				showToast('error', "Message not sent", 'The form is not set up yet. Please email me directly instead.');
+				return;
+			}
+
+			const data = new FormData(form);
+			const value = (name: string) => String(data.get(name) ?? '').trim();
+			const payload = {
+				access_key: accessKey,
+				subject: `Portfolio enquiry: ${value('subject')}`,
+				from_name: `${value('name')} via portfolio`,
+				name: value('name'),
+				email: value('email'),
+				company: value('company'),
+				message: value('message'),
+				botcheck: data.has('botcheck'),
+			};
+
+			button.disabled = true;
+			button.textContent = 'Sending…';
+			try {
+				const response = await fetch(ENDPOINT, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+					body: JSON.stringify(payload),
+					signal: AbortSignal.timeout(20000),
+				});
+				const result = await response.json().catch(() => ({}));
+				if (!response.ok || !result.success) throw new Error(result.message || `HTTP ${response.status}`);
+
+				form.reset();
+				attempted = false;
+				showToast('success', 'Your message has been received', "Thanks for reaching out. I'll get back to you soon.");
+			} catch (error) {
+				console.error('Contact form:', error);
+				showToast('error', 'Message not sent', 'Something went wrong. Please try again, or email me directly.');
+			} finally {
+				button.disabled = false;
+				button.textContent = 'Send message';
+			}
+		});
+	}
+</script>
