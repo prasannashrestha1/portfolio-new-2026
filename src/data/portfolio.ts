@@ -22,7 +22,8 @@ export const profile = {
 	timezone: 'Asia/Kathmandu',
 	timezoneLabel: 'GMT+5:45',
 	location: 'Nepal · Remote-friendly',
-	phone: { label: '+977 9860270060', href: 'tel:+9779860270060' },
+	// Opens a WhatsApp chat (app on phones, WhatsApp Web on computers).
+	phone: { label: '+977 9860270060', href: 'https://wa.me/9779860270060' },
 	website: {
 		label: 'www.prasannashrestha230.com.np',
 		short: 'prasannashrestha230.com.np',

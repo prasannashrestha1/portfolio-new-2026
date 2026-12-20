@@ -1,6 +1,7 @@
 ---
 import { contactForm, profile } from '../data/portfolio';
 import SectionLabel from './ui/SectionLabel.astro';
+import WhatsAppIcon from './ui/WhatsAppIcon.astro';
 
 const fields = [
 	{ label: 'Name', name: 'name', type: 'text', autocomplete: 'name' },
@@ -24,8 +25,17 @@ const errorClass = 'min-h-[18px] text-[13px] leading-[18px] text-accent-bright';
 			</p>
 			<div class="flex flex-col gap-[18px] text-[17px]">
 				<div class="flex flex-col gap-0.5">
-					<span class="text-[15px] text-label">Phone</span>
-					<a class="no-underline" href={profile.phone.href}>{profile.phone.label}</a>
+					<span class="text-[15px] text-label">Phone · WhatsApp</span>
+					<a
+						class="inline-flex items-center gap-2 self-start no-underline"
+						href={profile.phone.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={`Chat on WhatsApp: ${profile.phone.label}`}
+					>
+						<WhatsAppIcon />
+						{profile.phone.label}
+					</a>
 				</div>
 				<div class="flex flex-col gap-0.5">
 					<span class="text-[15px] text-label">Website</span>

@@ -1,5 +1,6 @@
 ---
 import { footerColumns, profile } from '../data/portfolio';
+import WhatsAppIcon from './ui/WhatsAppIcon.astro';
 
 const linkClass = 'text-white no-underline transition-colors duration-200 hover:text-accent';
 ---
@@ -51,7 +52,16 @@ const linkClass = 'text-white no-underline transition-colors duration-200 hover:
 						<div class="flex flex-[1_1_auto] flex-col gap-4">
 							<span class="lbl text-[12px] text-[#A8A8A8]">Get in touch</span>
 							<div class="flex flex-col gap-2 text-[15px] font-medium sm:text-[17px]">
-								<a class={linkClass} href={profile.phone.href}>{profile.phone.label}</a>
+								<a
+									class:list={[linkClass, 'inline-flex items-center gap-2 self-start']}
+									href={profile.phone.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label={`Chat on WhatsApp: ${profile.phone.label}`}
+								>
+									<WhatsAppIcon size={17} />
+									{profile.phone.label}
+								</a>
 								<a class={linkClass} href={profile.website.href} target="_blank" rel="noopener">{profile.website.short}</a>
 								<span>Nepal · Remote</span>
 							</div>
