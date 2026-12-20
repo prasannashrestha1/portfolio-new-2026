@@ -1,6 +1,9 @@
 ---
 import { profile, sections } from '../data/portfolio';
+import { siUpwork } from 'simple-icons';
 import Cta from './ui/Cta.astro';
+
+const upwork = profile.socials.find((social) => social.label === 'Upwork');
 
 // 6×6 tile mosaic: two accent tiles, a few dark ones, staggered entrance delays.
 const accentTiles = [9, 22];
@@ -52,16 +55,27 @@ const navItems = sections.filter((s) => s.id !== 'contact');
 			</button>
 		</header>
 
-		<div class="flex flex-1 flex-wrap content-center items-center gap-7 px-5 pt-6 pb-8 sm:gap-14 sm:px-8 sm:py-10">
+		<div class="flex flex-1 flex-wrap content-center items-center gap-6 px-5 pt-5 pb-7 sm:gap-14 sm:px-8 sm:py-10">
 			<!-- Mosaic shrinks on short screens so the headline still fits in the first view. -->
 			<div aria-hidden="true" class="grid max-w-[min(150px,20dvh)] flex-[0_1_300px] grid-cols-6 gap-[5px] sm:max-w-[min(300px,34dvh)] sm:gap-2">
 				{tiles.map((tile) => <div class="aspect-square animate-pop rounded" style={tile} />)}
 			</div>
-			<div class="flex min-w-0 flex-[1_1_440px] flex-col gap-9">
+			<div class="flex min-w-0 flex-[1_1_440px] flex-col gap-6 sm:gap-9">
 				<h1 class="animate-rise text-[clamp(44px,8.4vw,128px)] leading-[.92] font-medium tracking-[-.055em] [animation-delay:120ms]">
 					I build web &amp; AI apps that ship.
 				</h1>
-				<Cta href="#work" label="See projects worked" variant="outline" class="animate-rise [animation-delay:240ms]" />
+				<div class="flex animate-rise flex-wrap gap-2.5 sm:gap-3 [animation-delay:240ms]">
+					{
+						upwork && (
+							<Cta href={upwork.href} label="Hire me on Upwork" variant="light" external>
+								<svg slot="icon" width="18" height="18" viewBox="0 0 24 24" fill="#14A800" aria-hidden="true">
+									<path d={siUpwork.path} />
+								</svg>
+							</Cta>
+						)
+					}
+					<Cta href="#work" label="See projects worked" variant="outline" />
+				</div>
 			</div>
 		</div>
 

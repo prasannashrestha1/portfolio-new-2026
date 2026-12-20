@@ -3,21 +3,30 @@
 interface Props {
 	href: string;
 	label: string;
-	variant: 'outline' | 'solid';
+	variant: 'outline' | 'solid' | 'light';
+	/** Opens in a new tab (for links that leave the site). */
+	external?: boolean;
 	class?: string;
 }
 
-const { href, label, variant, class: className } = Astro.props;
+const { href, label, variant, external = false, class: className } = Astro.props;
 
 const tone = {
 	outline: 'border border-[#5A5A5A] text-white hover:bg-[#2A2A2A] hover:text-white',
 	solid: 'bg-ink text-white hover:bg-[#2A2A2A] hover:text-white',
+	light: 'bg-white text-ink hover:bg-[#E6E6E6] hover:text-ink',
 }[variant];
+
+const linkProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const arrowLabel = external ? `${label} (opens in a new tab)` : label;
 ---
 
 <div class:list={['group flex gap-2', className]}>
-	<a class:list={['pill', tone]} href={href}>{label}</a>
-	<a class:list={['circ', tone]} href={href} aria-label={label}>
+	<a class:list={['pill gap-2', tone]} href={href} {...linkProps}>
+		<slot name="icon" />
+		{label}
+	</a>
+	<a class:list={['circ', tone]} href={href} aria-label={arrowLabel} {...linkProps}>
 		<svg
 			class="transition-transform duration-300 ease-snap motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
 			width="14"

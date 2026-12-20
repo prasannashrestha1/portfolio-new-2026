@@ -32,6 +32,7 @@ export const profile = {
 	email: { label: 'shresthaprasanna230@gmail.com', href: 'mailto:shresthaprasanna230@gmail.com' },
 	photo: profilePhoto as ImageMetadata | null,
 	socials: [
+		{ label: 'Upwork', href: 'https://www.upwork.com/freelancers/~01e43c628e8b8a9e01' },
 		{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/prasanna-shrestha-7673261a0/' },
 		{ label: 'GitHub', href: 'https://github.com/prasannashrestha1' },
 	],
