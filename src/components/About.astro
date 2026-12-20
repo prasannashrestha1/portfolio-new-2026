@@ -32,10 +32,10 @@ import SectionLabel from './ui/SectionLabel.astro';
 			profile.photo ? (
 				<Image
 					src={profile.photo}
-					alt={`Portrait of ${profile.name}`}
-					widths={[400]}
+					alt={`${profile.name} sitting in a hanging swing chair outdoors`}
+					widths={[400, 800, 1200]}
 					sizes="(min-width: 1280px) 400px, 100vw"
-					class="h-[min(300px,calc((100vw-40px)*.75))] w-full rounded-lg object-cover object-[50%_25%] min-[1280px]:aspect-[4/3] min-[1280px]:h-auto min-[1280px]:flex-[0_1_400px] min-[1280px]:object-[50%_20%]"
+					class="h-[min(300px,calc((100vw-40px)*.75))] w-full rounded-lg object-cover object-[50%_45%] min-[1280px]:aspect-[4/3] min-[1280px]:h-auto min-[1280px]:flex-[0_1_400px]"
 				/>
 			) : (
 				<ImageSlot
