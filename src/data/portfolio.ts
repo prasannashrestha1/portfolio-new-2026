@@ -4,6 +4,7 @@
 import type { ImageMetadata } from 'astro';
 import bushTuckerShot from '../assets/work/bush-tucker-blends.png';
 import dearThriveShot from '../assets/work/dear-thrive.webp';
+import actionBookletsShot from '../assets/work/action-booklets.webp';
 import footyGptShot from '../assets/work/footygpt.png';
 import clockitupCover from '../assets/work/clockitup.webp';
 import calsetsCover from '../assets/work/calsets.webp';
@@ -98,6 +99,26 @@ export const featured: FeaturedProject[] = [
 		},
 	},
 	{
+		id: 'work-actionbooklets',
+		initial: 'A',
+		name: 'Action Booklets',
+		description:
+			'A training and support platform where people buy and work through interactive activity booklets to build real-world skills, with progress records and evidence uploads. Built and launched by the Lightning Ventures team on Bubble.io.',
+		company: 'Lightning Ventures',
+		builtWith: 'Bubble.io',
+		live: { label: 'actionbooklets.com', href: 'https://actionbooklets.com/' },
+		visual: {
+			surface: 'bg-[#E3F0FA] text-ink', // light tint of the Action Booklets blue
+			labelTone: 'text-[#0E4C6E]',
+			label: 'Bubble.io · training platform',
+			screenshot: {
+				src: actionBookletsShot,
+				alt: 'Action Booklets home page: "Meaningful Activities. Real-World Skills. Progress You Can See." beside the Action Booklets logo',
+				shape: 'wide',
+			},
+		},
+	},
+	{
 		id: 'work-dearthrive',
 		initial: 'D',
 		name: 'Dear Thrive',
@@ -138,6 +159,9 @@ export const featured: FeaturedProject[] = [
 		},
 	},
 ];
+
+/** Slides in the Projects worked section: each featured project, then More apps, then Academic. */
+export const workSlideCount = featured.length + 2;
 
 export interface MoreApp {
 	name: string;
@@ -208,7 +232,7 @@ export const experience: { title: string; dates: string; description: string; ta
 		title: 'Full Stack Bubble Developer · Lightning Ventures',
 		dates: 'Mar 2026 — Nov 2026',
 		description:
-			'Part of the development team building and launching web apps on Bubble.io, contributing to product logic, workflows and responsive interfaces. Also built automated workflows and integrations to streamline processes. Apps delivered: Bush Tucker Blends and Dear Thrive.',
+			'Part of the development team building and launching web apps on Bubble.io, contributing to product logic, workflows and responsive interfaces. Also built automated workflows and integrations to streamline processes. Apps delivered: Bush Tucker Blends, Action Booklets and Dear Thrive.',
 		tags: ['Bubble.io', 'Workflows', 'Automation', 'Integrations'],
 		logo: lightningVenturesLogo,
 	},

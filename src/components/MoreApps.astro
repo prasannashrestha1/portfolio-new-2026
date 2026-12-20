@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { moreApps } from '../data/portfolio';
+import { moreApps, workSlideCount } from '../data/portfolio';
 import ImageSlot from './ui/ImageSlot.astro';
 import SectionLabel from './ui/SectionLabel.astro';
 ---
@@ -12,7 +12,7 @@ import SectionLabel from './ui/SectionLabel.astro';
 >
 	<div class="reveal flex flex-wrap items-end justify-between gap-6">
 		<div class="flex flex-col gap-4">
-			<SectionLabel num="02" text="Projects worked · 4/5" />
+			<SectionLabel num="02" text={`Projects worked · ${workSlideCount - 1}/${workSlideCount}`} />
 			<h2 class="text-[clamp(44px,5.4vw,80px)] leading-[.92] font-medium tracking-[-.055em]">More apps at Z Studioo</h2>
 		</div>
 		<div class="flex items-center gap-4">

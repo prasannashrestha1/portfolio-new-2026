@@ -1,5 +1,5 @@
 ---
-import { academic } from '../data/portfolio';
+import { academic, workSlideCount } from '../data/portfolio';
 import SectionLabel from './ui/SectionLabel.astro';
 ---
 
@@ -9,7 +9,7 @@ import SectionLabel from './ui/SectionLabel.astro';
 	class="mx-auto flex min-h-dvh max-w-[1360px] snap-start flex-col justify-center gap-7 px-5 py-12 sm:gap-10 sm:px-8"
 >
 	<div class="reveal flex flex-col gap-4">
-		<SectionLabel num="02" text="Projects worked · 5/5" />
+		<SectionLabel num="02" text={`Projects worked · ${workSlideCount}/${workSlideCount}`} />
 		<h2 class="text-[clamp(44px,5.4vw,80px)] leading-[.92] font-medium tracking-[-.055em]">Academic &amp; internal</h2>
 	</div>
 	<div class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3">
