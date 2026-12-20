@@ -31,8 +31,8 @@ export const profile = {
 	email: { label: 'shresthaprasanna230@gmail.com', href: 'mailto:shresthaprasanna230@gmail.com' },
 	photo: profilePhoto as ImageMetadata | null,
 	socials: [
-		{ label: '[LinkedIn]', href: 'https://www.linkedin.com/in/prasanna-shrestha-7673261a0/' },
-		{ label: '[GitHub]', href: 'https://github.com/prasannashrestha1' },
+		{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/prasanna-shrestha-7673261a0/' },
+		{ label: 'GitHub', href: 'https://github.com/prasannashrestha1' },
 	],
 };
 
@@ -366,6 +366,7 @@ export const footerColumns = [
 		title: 'Projects',
 		links: [
 			{ label: 'Bush Tucker Blends', href: '#work' },
+			{ label: 'Action Booklets', href: '#work-actionbooklets' },
 			{ label: 'Dear Thrive', href: '#work-dearthrive' },
 			{ label: 'FootyGPT', href: '#work-footygpt' },
 			{ label: 'Clockitup', href: '#more-projects' },
